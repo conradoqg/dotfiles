@@ -1,5 +1,5 @@
 alias readme="bat ~/README.md"
-alias ls="eza -la --time-style long-iso --icons"
+alias ls="eza -la --time-style long-iso --icons=always"
 alias m="micro"
 alias lg="lazygit"
 alias cm="chezmoi"

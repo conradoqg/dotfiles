@@ -40,7 +40,7 @@ export FZF_CTRL_T_OPTS="
 "
 [[ -n "$_FZF_FD" ]] && export FZF_ALT_C_COMMAND="$_FZF_FD --type d --hidden --follow --exclude .git"
 export FZF_ALT_C_OPTS="
-	--preview 'eza -la --icons --color=always {} 2>/dev/null || ls -la {}'
+	--preview 'eza -la --icons=always --color=always {} 2>/dev/null || ls -la {}'
 	--bind 'alt-p:toggle-preview'
 	--header='enter: cd · alt-p: toggle preview'
 "
@@ -99,7 +99,7 @@ zstyle ':fzf-tab:*' fzf-flags \
 # Context-aware previews (shown on Alt-P; the (kill|ps) one is always visible).
 zstyle ':fzf-tab:complete:*:*' fzf-preview 'preview $realpath 2>/dev/null'
 zstyle ':fzf-tab:complete:cd:*' fzf-preview \
-	'eza -la --icons --color=always $realpath 2>/dev/null || ls -la $realpath'
+	'eza -la --icons=always --color=always $realpath 2>/dev/null || ls -la $realpath'
 # Show the directory preview by default for cd (Alt-P still toggles it), and
 # give cd full adaptive height (~100%), overriding fzf-tab's 2/3 cap. fzf-flags
 # is appended last, so its --height wins over fzf-tab's computed value.
