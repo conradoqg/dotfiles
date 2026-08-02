@@ -100,6 +100,12 @@ sync_entry() {
   run "${command[@]}"
 }
 
+remove_entry() {
+  local label="$1" skill="$2"
+  printf '%s:\n' "$label"
+  run npx -y skills remove "$skill" -g -a kiro-cli -a codex -y
+}
+
 sync_kiro_only() {
   local label="$1" catalog_source="$2" skill="$3"
   local kiro_skills_dir="${KIRO_HOME:-$HOME/.kiro}/skills"
@@ -138,6 +144,8 @@ sync_kiro_only() {
 
 if (( include_public )); then
   sync_entry "Owned public catalog -> Kiro, Codex" "$public_source" "kiro-cli,codex" '*'
+  # `skills add` does not remove renamed skills, so retire the old global name.
+  remove_entry "Retire renamed public skill -> Kiro, Codex" grilling
 fi
 
 if (( include_private )); then
