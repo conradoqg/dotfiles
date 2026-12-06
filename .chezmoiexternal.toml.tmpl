@@ -175,11 +175,12 @@
     executable = true
     refreshPeriod = "168h"
 
-# dysk (adopted) — Canop zip, binary at build/<triple>/dysk
+# dysk
 [".local/bin/dysk"]
     type = "archive-file"
-    url = {{ gitHubLatestReleaseAssetURL "Canop/dysk" "dysk_*.zip" | quote }}
-    path = "build/{{ $rustArch }}-unknown-linux-gnu/dysk"
+    url = {{ gitHubLatestReleaseAssetURL "Canop/dysk" (printf "dysk-v*-%s-unknown-linux-gnu.tar.gz" $rustArch) | quote }}
+    path = "dysk"
+    stripComponents = 1
     executable = true
     refreshPeriod = "168h"
 
